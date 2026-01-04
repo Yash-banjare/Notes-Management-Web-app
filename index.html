@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Notes | Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; overflow-x: hidden; background-color: #F9FAFB; }
+
+        /* Background Design */
+        .bg-pattern {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -2;
+            background-image: radial-gradient(#e5e7eb 1px, transparent 1px);
+            background-size: 40px 40px; opacity: 0.5;
+        }
+        .blob {
+            position: fixed; width: 600px; height: 600px; border-radius: 50%;
+            filter: blur(80px); z-index: -1; opacity: 0.12; animation: move 20s infinite alternate;
+        }
+        .blob-1 { background: #4F46E5; top: -10%; left: -10%; }
+        .blob-2 { background: #EC4899; bottom: -10%; right: -10%; animation-delay: -5s; }
+        @keyframes move { from { transform: translate(0, 0) scale(1); } to { transform: translate(100px, 100px) scale(1.1); } }
+
+        /* Card Style */
+        .note-card {
+            animation: fadeInUp 0.5s ease forwards;
+            backdrop-filter: blur(12px);
+            background: rgba(255, 255, 255, 0.85);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .tag-pill.active { box-shadow: 0 0 0 2px black; }
+        .filter-btn.active { color: black; border-bottom: 2px solid black; }
+    </style>
+</head>
+<body class="antialiased">
+    <div class="bg-pattern"></div>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <nav class="bg-white/70 backdrop-blur-md border-b border-gray-100 px-6 py-4 flex items-center justify-between sticky top-0 z-50">
+        <div class="flex items-center gap-3">
+            <div class="bg-black text-white w-10 h-10 rounded-xl flex items-center justify-center shadow-lg"><i class="fas fa-book-open"></i></div>
+            <h1 class="text-xl font-bold tracking-tight">My Notes</h1>
+        </div>
+        <div class="flex-1 max-w-xl mx-10 hidden md:block">
+            <div class="relative">
+                <i class="fas fa-search absolute left-4 top-3 text-gray-400"></i>
+                <input type="text" id="searchInput" placeholder="Search notes..." class="w-full bg-white/50 border border-gray-200 rounded-2xl py-2 pl-12 pr-4 focus:ring-2 focus:ring-black outline-none shadow-sm transition-all">
+            </div>
+        </div>
+        <button id="openModalBtn" class="bg-black text-white px-6 py-2.5 rounded-full font-semibold flex items-center gap-2 hover:bg-gray-800 transition shadow-md">+ New Note</button>
+    </nav>
+
+    <main class="max-w-7xl mx-auto p-6 md:p-10">
+        <div id="categoryFilters" class="flex items-center gap-6 mb-10 text-sm font-semibold text-gray-400">
+            <button data-filter="all" class="filter-btn active pb-2">All Notes</button>
+            <button data-filter="Work" class="filter-btn pb-2">Work</button>
+            <button data-filter="Personal" class="filter-btn pb-2">Personal</button>
+            <button data-filter="Ideas" class="filter-btn pb-2">Ideas</button>
+        </div>
+
+        <div id="notesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+    </main>
+
+    <div id="noteModal" class="fixed inset-0 bg-black/40 hidden items-center justify-center z-[100] p-4 backdrop-blur-sm">
+        <div class="bg-white rounded-[2.5rem] w-full max-w-lg p-8 shadow-2xl">
+            <h2 id="modalTitle" class="text-2xl font-bold mb-6">New Note</h2>
+            <div class="flex gap-2 mb-6" id="tagSelector">
+                <div data-tag="Work" data-color="blue" class="tag-pill bg-blue-100 text-blue-600 px-4 py-1.5 rounded-full text-xs font-bold cursor-pointer active">Work</div>
+                <div data-tag="Personal" data-color="pink" class="tag-pill bg-pink-100 text-pink-600 px-4 py-1.5 rounded-full text-xs font-bold cursor-pointer">Personal</div>
+                <div data-tag="Ideas" data-color="amber" class="tag-pill bg-amber-100 text-amber-600 px-4 py-1.5 rounded-full text-xs font-bold cursor-pointer">Ideas</div>
+            </div>
+            <input type="text" id="noteTitle" placeholder="Title" class="w-full mb-4 p-4 bg-gray-50 rounded-2xl outline-none focus:ring-2 focus:ring-black font-bold">
+            <textarea id="noteContent" rows="6" placeholder="Start typing..." class="w-full p-4 bg-gray-50 rounded-2xl outline-none focus:ring-2 focus:ring-black resize-none font-medium"></textarea>
+            <div class="flex justify-end gap-3 mt-8">
+                <button onclick="closeModal()" class="px-6 py-3 text-gray-500 font-bold hover:bg-gray-100 rounded-2xl transition">Cancel</button>
+                <button id="saveNoteBtn" class="px-8 py-3 bg-black text-white rounded-2xl font-bold hover:bg-gray-800 transition">Save Note</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
